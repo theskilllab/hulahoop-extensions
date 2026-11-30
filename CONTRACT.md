@@ -49,4 +49,4 @@ The endpoint lists only the tools the token may call.
 ## Rules
 
 - Tools and optional arguments may be added. Existing names and required arguments do not change within a major version.
-- Inside a run, Hulahoop's text markers remain a working fallback. A tool result wins over a marker.
+- Inside a run, a turn's result is whatever the agent reported through a tool. Hulahoop does not read results out of the closing message.
