@@ -22,7 +22,7 @@ The same settings serve both. The token decides which tools the agent gets.
 
 ## Status
 
-Draft. Hulahoop's MCP endpoint is not released yet, so the tool names in [`CONTRACT.md`](CONTRACT.md) are a proposal and nothing here has been run against a real server.
+Written against contract version 1 of Hulahoop's MCP endpoint ([`docs/MCP.md`](https://github.com/theskilllab/hulahoop/blob/main/docs/MCP.md)). The settings have not yet been tried from each harness against a running server.
 
 ## Layout
 

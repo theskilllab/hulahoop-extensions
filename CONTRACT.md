@@ -2,13 +2,14 @@
 
 Everything in this repository depends only on what is written here. Nothing imports or copies code from Hulahoop.
 
-**Draft.** Hulahoop's own documentation decides the final names when the endpoint ships. This file is then replaced by a copy of that documentation.
+This is a summary of **contract version 1**. The full reference, with every argument and result, is [`docs/MCP.md`](https://github.com/theskilllab/hulahoop/blob/main/docs/MCP.md) in Hulahoop; when the two disagree, that file is right.
 
 ## Connection
 
 - **Transport:** MCP over streamable HTTP.
 - **`HULAHOOP_MCP_URL`:** the endpoint's full address, for example `https://hulahoop.example.com/mcp`.
 - **`HULAHOOP_MCP_TOKEN`:** sent as `Authorization: Bearer <token>`.
+- **Other machines:** Hulahoop listens only on its own machine unless started with `--listen <ip>`.
 
 Use HTTPS or a private network whenever the agent is not on the same machine as Hulahoop: the token crosses that connection.
 
@@ -17,36 +18,43 @@ Use HTTPS or a private network whenever the agent is not on the same machine as 
 | Token | Who sets it | What it can touch |
 |---|---|---|
 | Run token | Hulahoop, for each run | That run and its task. Dead when the run ends. |
-| Personal token | A person, once | Whatever that person can do in the app. |
+| Personal token (`hat_…`) | A person, once | Whatever that person can do in the app, in the workspaces they belong to. |
 
 The endpoint lists only the tools the token may call.
 
 ## Tools for a run token
 
+All act on the token's own run and task.
+
 | Tool | What it does |
 |---|---|
-| `record_verdict` | End a review turn with pass or fail and the findings. |
-| `ask_question` | Stop and ask a person. |
-| `name_commit` | Say which commit this turn produced. |
-| `save_note` | Save a note for later runs. |
+| `record_verdict` | End the turn with `done`, `approved` or `changes_requested`. The findings stay in the final message. |
+| `ask_question` | Stop and ask a person one question. |
+| `name_commit` | Give the turn's commit its title. |
+| `save_note` | Save a note for later runs (scope, kind, title, body). At most 3 per run. |
 | `search_notes` | Search saved notes. |
-| `read_task` | The task, its plan and its status. |
-| `read_comments` | The task's comments. |
-| `list_artifacts`, `read_artifact` | Files attached to the task and its project. |
-| `read_pull_request` | Failing checks and review comments on the task's pull request. |
+| `read_task` | The task, its status, its pull request and its plan. |
+| `read_comments` | The task's comments, optionally since a time. |
+| `list_artifacts`, `read_artifact` | Files attached to the task, its plan, and its project's artifacts. |
+| `read_pull_request` | Failing checks and unresolved review comments on the task's pull request. |
+
+`record_verdict`, `ask_question` and `name_commit` only record; they take effect when the turn ends. Between a verdict and a question, the last call wins.
 
 ## Tools for a personal token
 
 | Tool | What it does |
 |---|---|
-| `updates` | What changed since a given time: tasks that moved, runs that finished or failed, questions waiting, pull requests ready to review. |
-| `list_tasks`, `read_task`, `read_comments` | Browse tasks. |
+| `updates` | What changed since a given time: tasks that moved, runs that finished, questions waiting, pull requests ready to review. Returns `now`, to pass as the next `since`. |
+| `list_projects` | The projects, for naming one in `create_task`. |
+| `list_tasks`, `read_task`, `read_comments` | Browse tasks. A task is named by its key, such as `HUL-39`, or its id. |
+| `list_runs` | A task's runs, newest first. |
 | `create_task` | Create a task in the backlog. |
-| `comment` | Comment on a task. |
-| `answer_question` | Answer a question a task is waiting on. |
+| `comment` | Comment on a task. Mentions act as they do in the app. |
+| `answer_question` | Answer the question a blocked task is waiting on. |
 | `list_notes`, `archive_note` | Manage saved notes. |
 
 ## Rules
 
-- Tools and optional arguments may be added. Existing names and required arguments do not change within a major version.
-- Inside a run, a turn's result is whatever the agent reported through a tool. Hulahoop does not read results out of the closing message.
+- Tools and optional arguments may be added. Tool names, required arguments and result fields are not renamed or removed.
+- The endpoint answers one JSON-RPC request per `POST`, with no session and no event stream.
+- Inside a run, Hulahoop still reads its text markers for now, and a tool result wins over a marker. The markers are being removed; nothing here relies on them.
