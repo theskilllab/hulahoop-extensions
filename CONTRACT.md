@@ -52,6 +52,9 @@ All act on the token's own run and task.
 | `comment` | Comment on a task. Mentions act as they do in the app. |
 | `answer_question` | Answer the question a blocked task is waiting on. |
 | `list_notes`, `archive_note` | Manage saved notes. |
+| `move_task` | Move a task to another status, where the workflow allows it. May start a run. |
+| `cancel_run`, `retry_run` | Stop a task's live run, or start its last failed, timed out or cancelled run again. |
+| `set_priority` | Change a task's priority. |
 
 ## Rules
 
