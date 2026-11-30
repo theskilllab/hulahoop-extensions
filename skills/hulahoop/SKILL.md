@@ -9,10 +9,10 @@ Hulahoop's tools come from the MCP server named `hulahoop`. Which tools you have
 
 You are in a run when `read_task` is available and the run's instructions mention a task.
 
-- **End a review** with `record_verdict`. Give the verdict and each finding with its file and line.
+- **End your turn** with `record_verdict`: `approved` or `changes_requested` for a review, `done` for other work. It takes only the verdict. Put each finding, with its file and line, in your final message, which is the review people read.
 - **Need a person?** Call `ask_question` once, with one clear question, and stop. Do not guess and carry on.
-- **Made a commit?** Call `name_commit` with its hash.
-- **Learned something a later run needs?** Call `save_note`. Keep it to one fact, say why it matters, and do not save what the repository already records.
+- **Changed files?** Call `name_commit` with a short title for the turn's commit.
+- **Learned something a later run needs?** Call `save_note`. Keep it to one fact, say why it matters, and do not save what the repository already records. A run may save three.
 - **Stuck on something that may have come up before?** Call `search_notes` before you spend time on it.
 - **Need context?** Call `read_task`, `read_comments`, `list_artifacts` or `read_pull_request` when you need them, not all at the start.
 
@@ -23,7 +23,8 @@ If a tool call fails, read the error and try once more with it corrected. If the
 ## In a person's own session
 
 - **"What is new?"** Call `updates`. Lead with what needs the person: questions waiting, failed runs, pull requests to review. Then what moved.
-- **Reading:** `list_tasks`, then `read_task` and `read_comments` for the one they mean.
-- **Writing:** `create_task`, `comment` and `answer_question` change shared data. Say what you are about to send and wait for a yes, unless the person already gave you the exact text.
+- **"What is new?" again later:** pass the `now` from the last answer as `since`.
+- **Reading:** `list_tasks`, then `read_task`, `read_comments` and `list_runs` for the one they mean.
+- **Writing:** `create_task`, `comment` and `answer_question` change shared data. `create_task` takes a project id, which `list_projects` gives. Say what you are about to send and wait for a yes, unless the person already gave you the exact text.
 
 Refer to tasks by their key, such as `HUL-39`.
