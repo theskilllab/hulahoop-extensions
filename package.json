@@ -3,9 +3,14 @@
   "version": "0.1.0",
   "description": "Connects Pi, Claude Code and Maki to Hulahoop's MCP endpoint.",
   "private": true,
-  "keywords": ["pi-package"],
+  "keywords": [
+    "pi-package"
+  ],
   "repository": "github:theskilllab/hulahoop-extensions",
   "pi": {
-    "skills": ["./skills"]
-  }
+    "skills": [
+      "./skills"
+    ]
+  },
+  "license": "MIT"
 }
