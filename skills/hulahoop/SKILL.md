@@ -18,7 +18,7 @@ You are in a run when `read_task` is available and the run's instructions mentio
 
 Your final message is still prose for people: say what you did and what is left.
 
-If a tool call fails, or the tools are missing, finish the turn with the text markers from the run's instructions. Never leave a turn without a verdict or question because a tool was unavailable.
+If a tool call fails, read the error and try once more with it corrected. If the tools are missing or cannot be reached, say so plainly in your final message and stop: do not guess a verdict in prose, because Hulahoop reads turn results only from tool calls.
 
 ## In a person's own session
 
