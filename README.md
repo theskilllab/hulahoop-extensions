@@ -37,4 +37,6 @@ One version covers everything in the repository. A release notes the Hulahoop ve
 
 ## Checks
 
-`just check` validates every settings file and that the two skill copies match.
+`just test` validates every settings file and that the two skill copies match. `nix develop` gives a shell with everything it needs.
+
+The repository follows Hulahoop's repository contract (`flake.nix`, and a `justfile` with `setup` and `test`), so Hulahoop's own agents can work in it.
