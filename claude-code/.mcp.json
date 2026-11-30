@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hulahoop": {
+      "type": "http",
+      "url": "${HULAHOOP_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${HULAHOOP_MCP_TOKEN}"
+      }
+    }
+  }
+}

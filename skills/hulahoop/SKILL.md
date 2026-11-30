@@ -1,0 +1,29 @@
+---
+name: hulahoop
+description: Work with Hulahoop tasks through its tools. Use when finishing a turn inside a Hulahoop run (verdict, question, commit), when saving or looking up a note, or when a person asks what is new in Hulahoop or wants to read, create or comment on a task.
+---
+
+Hulahoop's tools come from the MCP server named `hulahoop`. Which tools you have depends on the token, so look at what is listed before you plan around one.
+
+## Inside a Hulahoop run
+
+You are in a run when `read_task` is available and the run's instructions mention a task.
+
+- **End a review** with `record_verdict`. Give the verdict and each finding with its file and line.
+- **Need a person?** Call `ask_question` once, with one clear question, and stop. Do not guess and carry on.
+- **Made a commit?** Call `name_commit` with its hash.
+- **Learned something a later run needs?** Call `save_note`. Keep it to one fact, say why it matters, and do not save what the repository already records.
+- **Stuck on something that may have come up before?** Call `search_notes` before you spend time on it.
+- **Need context?** Call `read_task`, `read_comments`, `list_artifacts` or `read_pull_request` when you need them, not all at the start.
+
+Your final message is still prose for people: say what you did and what is left.
+
+If a tool call fails, or the tools are missing, finish the turn with the text markers from the run's instructions. Never leave a turn without a verdict or question because a tool was unavailable.
+
+## In a person's own session
+
+- **"What is new?"** Call `updates`. Lead with what needs the person: questions waiting, failed runs, pull requests to review. Then what moved.
+- **Reading:** `list_tasks`, then `read_task` and `read_comments` for the one they mean.
+- **Writing:** `create_task`, `comment` and `answer_question` change shared data. Say what you are about to send and wait for a yes, unless the person already gave you the exact text.
+
+Refer to tasks by their key, such as `HUL-39`.

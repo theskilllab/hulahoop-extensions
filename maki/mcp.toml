@@ -1,0 +1,11 @@
+# Add this to Maki's MCP settings:
+#   Linux and macOS: ~/.config/maki/mcp.toml
+#   Windows:         %APPDATA%\maki\mcp.toml
+#
+# Both values come from the environment, so no token is stored in this file.
+# With either variable unset, Maki reports this server as failed and names the
+# variable; nothing else is affected.
+
+[mcp.hulahoop]
+url = "${HULAHOOP_MCP_URL}"
+headers = { Authorization = "Bearer ${HULAHOOP_MCP_TOKEN}" }

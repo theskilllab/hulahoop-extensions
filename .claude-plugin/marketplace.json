@@ -1,0 +1,14 @@
+{
+  "name": "hulahoop-extensions",
+  "description": "Hulahoop's extensions for coding agents.",
+  "owner": {
+    "name": "theskilllab"
+  },
+  "plugins": [
+    {
+      "name": "hulahoop",
+      "source": "./claude-code",
+      "description": "Connects Claude Code to Hulahoop's MCP endpoint and adds the guidance for using its tools."
+    }
+  ]
+}

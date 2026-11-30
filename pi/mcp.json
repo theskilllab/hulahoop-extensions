@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "hulahoop": {
+      "url": "${HULAHOOP_MCP_URL}",
+      "headers": {
+        "Authorization": "Bearer ${HULAHOOP_MCP_TOKEN}"
+      },
+      "description": "Hulahoop tasks: read, create and comment on tasks, and end a run's turn."
+    }
+  }
+}
