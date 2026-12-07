@@ -46,15 +46,22 @@ All act on the token's own run and task.
 |---|---|
 | `updates` | What changed since a given time: tasks that moved, runs that finished, questions waiting, pull requests ready to review. Returns `now`, to pass as the next `since`. |
 | `list_projects` | The projects, for naming one in `create_task`. |
+| `list_milestones`, `list_agents` | The milestones and the agents of a `workspace`: the ids that `set_milestone` and `set_assignee` take. |
 | `list_tasks`, `read_task`, `read_comments` | Browse tasks. A task is named by its key, such as `HUL-39`, or its id. |
 | `list_runs` | A task's runs, newest first. |
+| `read_run` | How one run (`run`, its id) ended: its status, the reason when it failed or was stopped, its turns, tokens and cost. |
+| `read_costs` | What Cost control shows for a `period` (`today`, `3d`, `7d`, `30d` or `mtd`) and a `workspace`: in total, per day, per project, and per project and day. Every cost is an estimate at API rates, whether or not a subscription paid for it. |
 | `create_task` | Create a task in the backlog. |
+| `update_task` | Change a task's title and description (`task`, `title`, `body`). |
+| `set_milestone` | Set or clear a task's milestone (`task`, `milestone`: an id or `none`). |
+| `set_assignee` | Set or clear a task's assignee (`task`, `assignee`: an agent id, `me` or `none`). |
 | `comment` | Comment on a task. Mentions act as they do in the app. |
 | `answer_question` | Answer the question a blocked task is waiting on. |
 | `list_notes`, `archive_note` | Manage saved notes. |
 | `move_task` | Move a task to another status, where the workflow allows it. May start a run. |
 | `cancel_run`, `retry_run` | Stop a task's live run, or start its last failed, timed out or cancelled run again. |
 | `set_priority` | Change a task's priority. |
+| `abandon_task` | Close a task that will not be done (`task`, `reason`). `move_task` cannot do this. |
 
 ## Rules
 
