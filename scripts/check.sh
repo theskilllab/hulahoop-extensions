@@ -29,3 +29,6 @@ if [ "$root" != "$plugin" ]; then
   exit 1
 fi
 echo "ok    version $root"
+
+# The contract, both skill copies and the changelog name the tools docs/MCP.md documents.
+python3 scripts/check_tools.py

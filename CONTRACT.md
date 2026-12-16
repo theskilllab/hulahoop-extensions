@@ -30,6 +30,7 @@ All act on the token's own run and task.
 |---|---|
 | `record_verdict` | End the turn with `done`, `approved` or `changes_requested`. The findings stay in the final message. |
 | `ask_question` | Stop and ask a person one question. |
+| `return_task` | End the turn by returning the task to an agent that had its turn earlier in the same status (`to`: its name, `reason`), because that agent's output (the plan, the tests) must change before this turn can go on. Not for a decision only a person can make: that is `ask_question`. A second return to the same agent in one status is not carried out: the task goes to a person, with the reason as the question. |
 | `name_commit` | Give the turn's commit its title. |
 | `save_note` | Save a note for later runs (scope, kind, title, body). At most 3 per run. |
 | `search_notes` | Search saved notes. |
@@ -38,7 +39,7 @@ All act on the token's own run and task.
 | `list_artifacts`, `read_artifact` | Files attached to the task, its plan, and its project's artifacts. |
 | `read_pull_request` | Failing checks and unresolved review comments on the task's pull request. |
 
-`record_verdict`, `ask_question` and `name_commit` only record; they take effect when the turn ends. Between a verdict and a question, the last call wins.
+`record_verdict`, `ask_question`, `return_task` and `name_commit` only record; they take effect when the turn ends. A verdict, a question and a return replace one another: among `record_verdict`, `ask_question` and `return_task`, the last call wins.
 
 ## Tools for a personal token
 
@@ -55,8 +56,9 @@ All act on the token's own run and task.
 | `update_task` | Change a task's title and description (`task`, `title`, `body`). |
 | `set_milestone` | Set or clear a task's milestone (`task`, `milestone`: an id or `none`). |
 | `set_assignee` | Set or clear a task's assignee (`task`, `assignee`: an agent id, `me` or `none`). |
-| `comment` | Comment on a task. Mentions act as they do in the app. |
-| `answer_question` | Answer the question a blocked task is waiting on. |
+| `comment` | Comment on a task. Mentions act as they do in the app. A comment on a Blocked task starts nothing. |
+| `comment_and_resume` | Comment on a Blocked task and resume it in one step (`task`, `body`): the comment is stored, then the task resumes as Resume in the app does, and the agent that starts reads the comment. Refused wherever the plain Resume is not offered; on an agent's question, use `answer_question`. Cannot be undone. |
+| `answer_question` | Answer the question a blocked task is waiting on (`task`, `answer`); the agent that asked resumes. A mention in the answer of an agent the task's status names gives that agent the next turn, before the agent that asked. With `send_on: true` the answer is sent on without a turn: the agent that asked gets no run, the answer stays on the task for the next agent, and the task goes where its finished turn would have sent it. |
 | `list_notes`, `archive_note` | Manage saved notes. |
 | `move_task` | Move a task to another status, where the workflow allows it. May start a run. |
 | `cancel_run`, `retry_run` | Stop a task's live run, or start its last failed, timed out or cancelled run again. |
